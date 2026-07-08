@@ -1,0 +1,15 @@
+.git
+.vscode
+node_modules
+vendor
+storage
+*.sqlite
+.env
+.gitignore
+.gitattributes
+docker/
+frontend/node_modules/
+frontend/dist/
+ia-service/__pycache__/
+ia-service/.venv/
+ia-service/venv/
