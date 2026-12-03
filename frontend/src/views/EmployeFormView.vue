@@ -3,6 +3,15 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '@/services/api'
 
+interface ApiError {
+  response?: { data?: { message?: string } }
+}
+
+interface Departement {
+  id: number
+  nom: string
+}
+
 const route = useRoute()
 const router = useRouter()
 const isEdit = !!route.params.id
@@ -29,16 +38,15 @@ const form = ref({
   langues: '',
 })
 
-const departements = ref<any[]>([])
+const departements = ref<Departement[]>([])
 const loading = ref(false)
 const error = ref('')
 
 onMounted(async () => {
   try {
-    const res = await api.get('/reports/employes')
-    // Get departements from available data or another source
-    // For now, we know they exist from the seeder
-  } catch (e) { /* ignore */ }
+    const res = await api.get('/departements')
+    departements.value = res.data.data || res.data
+  } catch { /* ignore */ }
 
   if (isEdit) {
     const res = await api.get(`/employes/${route.params.id}`)
@@ -83,8 +91,8 @@ async function submit() {
       await api.post('/employes', payload)
     }
     router.push('/employes')
-  } catch (e: any) {
-    error.value = e.response?.data?.message || 'Erreur lors de la sauvegarde'
+  } catch (e: unknown) {
+    error.value = (e as ApiError).response?.data?.message || 'Erreur lors de la sauvegarde'
   } finally {
     loading.value = false
   }
@@ -119,6 +127,13 @@ async function submit() {
         <div class="field">
           <label>Poste *</label>
           <input v-model="form.poste" required />
+        </div>
+        <div class="field">
+          <label>Département</label>
+          <select v-model="form.departement_id">
+            <option :value="null">-- Sélectionner --</option>
+            <option v-for="d in departements" :key="d.id" :value="d.id">{{ d.nom }}</option>
+          </select>
         </div>
         <div class="field">
           <label>Date d'embauche *</label>
@@ -184,17 +199,17 @@ async function submit() {
 
 <style scoped>
 .form-container { max-width: 800px; margin: 0 auto; }
-h1 { color: #1a237e; margin-bottom: 1.5rem; }
-.form-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+h1 { color: var(--text-primary); margin-bottom: 1.5rem; }
+.form-card { background: var(--background-card); padding: 2rem; border-radius: var(--radius-md); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .field { display: flex; flex-direction: column; }
 .field.full { grid-column: span 2; }
-label { font-size: 0.85rem; color: #555; margin-bottom: 0.3rem; font-weight: 500; }
-input, select { padding: 0.6rem; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; }
-input:focus, select:focus { outline: none; border-color: #1a237e; }
-.error { color: #d32f2f; margin: 1rem 0; text-align: center; }
+label { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.3rem; font-weight: 500; }
+input, select { padding: 0.6rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.95rem; background: var(--surface-input); color: var(--text-primary); }
+input:focus, select:focus { outline: none; border-color: var(--primary); }
+.error { color: var(--danger); margin: 1rem 0; text-align: center; }
 .actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
-.btn-cancel { padding: 0.6rem 1.5rem; background: white; color: #666; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; }
-.btn-save { padding: 0.6rem 1.5rem; background: #1a237e; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.btn-cancel { padding: 0.6rem 1.5rem; background: var(--background-card); color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; font-family: inherit; }
+.btn-save { padding: 0.6rem 1.5rem; background: var(--primary); color: white; border: none; border-radius: var(--radius-md); cursor: pointer; font-family: inherit; }
 .btn-save:disabled { opacity: 0.7; }
 </style>

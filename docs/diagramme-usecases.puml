@@ -1,0 +1,75 @@
+@startuml
+!theme plain
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 12
+skinparam packageBorderColor LightGray
+skinparam packageFontSize 13
+skinparam packageFontStyle bold
+
+title "Diagramme de Cas d'Utilisation - Application RH"
+
+actor Administrateur
+actor RH
+actor Manager
+actor Employe
+actor Candidat
+
+rectangle "Application Gestion RH" {
+  package "Authentification" {
+    usecase "S'authentifier" as UC1
+  }
+  package "Gestion du Personnel" {
+    usecase "Gerer les employes" as UC3
+    usecase "Gerer les conges" as UC6
+    usecase "Gerer les evaluations" as UC8
+  }
+
+  package "Paie" {
+    usecase "Consulter les bulletins" as UC10
+  }
+
+  package "Recrutement" {
+    usecase "Gerer les offres" as UC11
+    usecase "Postuler" as UC12
+  }
+
+  package "IA" {
+    usecase "Tableau de bord" as UC13
+    usecase "Chatbot IA" as UC14
+  }
+}
+
+Administrateur --> UC1
+Administrateur --> UC3
+Administrateur --> UC6
+Administrateur --> UC8
+Administrateur --> UC10
+Administrateur --> UC11
+Administrateur --> UC13
+Administrateur --> UC14
+
+RH --> UC1
+RH --> UC3
+RH --> UC6
+RH --> UC8
+RH --> UC10
+RH --> UC11
+RH --> UC13
+RH --> UC14
+
+Manager --> UC1
+Manager --> UC6
+Manager --> UC8
+Manager --> UC10
+Manager --> UC13
+
+Employe --> UC1
+Employe --> UC6
+Employe --> UC10
+Employe --> UC13
+Employe --> UC14
+
+Candidat --> UC12
+@enduml

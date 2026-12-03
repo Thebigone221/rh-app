@@ -1,66 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
-
-const auth = useAuthStore()
-const router = useRouter()
-
-const name = ref('')
-const email = ref('')
-const password = ref('')
-const passwordConfirmation = ref('')
-const error = ref('')
-const loading = ref(false)
-
-async function handleRegister() {
-  error.value = ''
-  loading.value = true
-  try {
-    await auth.register(name.value, email.value, password.value, passwordConfirmation.value)
-    router.push('/dashboard')
-  } catch (e: any) {
-    error.value = e.response?.data?.message || "Erreur d'inscription"
-  } finally {
-    loading.value = false
-  }
-}
+import { RouterLink } from 'vue-router'
 </script>
 
 <template>
   <div class="register-container">
     <div class="register-card">
+      <p class="sig-line">SIRH Intelligent</p>
       <h1>RH Sonatel</h1>
       <h2>Inscription</h2>
-      <form @submit.prevent="handleRegister">
-        <div class="form-group">
-          <label>Nom</label>
-          <input v-model="name" type="text" required />
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input v-model="email" type="email" required />
-        </div>
-        <div class="form-group">
-          <label>Mot de passe</label>
-          <input v-model="password" type="password" required minlength="8" />
-        </div>
-        <div class="form-group">
-          <label>Confirmer le mot de passe</label>
-          <input v-model="passwordConfirmation" type="password" required />
-        </div>
-        <p v-if="error" class="error">{{ error }}</p>
-        <button type="submit" :disabled="loading" class="btn-primary">
-          {{ loading ? 'Inscription...' : "S'inscrire" }}
-        </button>
-      </form>
+      <div class="info-box">
+        <p>L'inscription publique est désactivée.</p>
+        <p>Les comptes sont créés par votre gestionnaire RH. Si vous n'avez pas encore accès, veuillez contacter votre responsable ou le service RH.</p>
+      </div>
       <p class="login-link">
-        Déjà un compte ? <router-link to="/login">Se connecter</router-link>
+        <router-link to="/login">Retour à la connexion</router-link>
       </p>
     </div>
   </div>
 </template>
-
 <style scoped>
 .register-container {
   display: flex;
@@ -69,21 +26,57 @@ async function handleRegister() {
   min-height: 80vh;
 }
 .register-card {
-  background: white;
+  background: var(--background-card);
   padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-radius: 0;
+  border: 1px solid var(--gray-900);
+  box-shadow: 6px 6px 0 rgba(23, 35, 29, 0.12);
   width: 100%;
   max-width: 400px;
+  position: relative;
 }
-h1 { color: #1a237e; text-align: center; margin-bottom: 0.5rem; }
-h2 { color: #666; text-align: center; margin-bottom: 2rem; font-weight: normal; }
-.form-group { margin-bottom: 1rem; }
-label { display: block; margin-bottom: 0.3rem; color: #555; font-weight: 500; }
-input { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
-input:focus { outline: none; border-color: #1a237e; }
-.btn-primary { width: 100%; padding: 0.75rem; background: #1a237e; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
-.btn-primary:disabled { opacity: 0.7; }
-.error { color: #d32f2f; text-align: center; margin-top: 0.5rem; }
-.login-link { text-align: center; margin-top: 1.5rem; color: #666; }
+.register-card::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: -1px;
+  height: 2px;
+  background: #96741d;
+}
+.sig-line {
+  font-family: "Spline Sans Mono", "Consolas", monospace;
+  font-size: 0.72rem;
+  color: #5c6a61;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+h1 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 0.25rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.5rem;
+}
+h2 {
+  color: var(--gray-500);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.info-box {
+  background: var(--primary-surface);
+  border-left: 4px solid var(--primary);
+  border-radius: 0;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--primary);
+  line-height: 1.5;
+}
+.info-box p { margin: 0.5rem 0; }
+.login-link { text-align: center; margin-top: 1.5rem; }
+.login-link a { color: var(--primary); font-weight: 600; }
 </style>

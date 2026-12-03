@@ -10,10 +10,8 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        // Réinitialisation du cache
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // Création des permissions
         $permissions = [
             'employes.liste', 'employes.creer', 'employes.modifier', 'employes.supprimer',
             'conges.liste', 'conges.creer', 'conges.valider',
@@ -21,31 +19,52 @@ class RolePermissionSeeder extends Seeder
             'candidats.liste', 'candidats.creer', 'candidats.modifier',
             'ia.predictions', 'ia.analytics',
             'rapports.liste',
+            'bulletins.liste', 'bulletins.voir',
+            'notifications.liste',
+            'audit.liste',
+            'onboarding.gérer',
+            'evaluations.cycles',
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // Création des rôles et assignation des permissions
-        $admin = Role::create(['name' => 'Admin']);
-        $admin->givePermissionTo(Permission::all());
+        $admin = Role::firstOrCreate(['name' => 'Admin']);
+        $admin->syncPermissions(Permission::all());
 
-        $rh = Role::create(['name' => 'RH']);
-        $rh->givePermissionTo([
+        $rh = Role::firstOrCreate(['name' => 'RH']);
+        $rh->syncPermissions([
             'employes.liste', 'employes.creer', 'employes.modifier',
             'conges.liste', 'conges.valider',
             'offres.liste', 'offres.creer', 'offres.modifier',
             'candidats.liste', 'candidats.creer', 'candidats.modifier',
             'ia.predictions', 'ia.analytics',
             'rapports.liste',
+            'bulletins.liste', 'bulletins.voir',
+            'notifications.liste',
+            'audit.liste',
+            'onboarding.gérer',
+            'evaluations.cycles',
         ]);
 
-        $employe = Role::create(['name' => 'Employe']);
-        $employe->givePermissionTo([
-            'employes.liste',
+        $manager = Role::firstOrCreate(['name' => 'Manager']);
+        $manager->syncPermissions([
+            'employes.liste', 'employes.creer', 'employes.modifier',
+            'conges.liste', 'conges.creer', 'conges.valider',
+            'bulletins.liste', 'bulletins.voir',
+            'candidats.liste', 'candidats.creer',
+            'rapports.liste',
+            'notifications.liste',
+            'evaluations.cycles',
+        ]);
+
+        $employe = Role::firstOrCreate(['name' => 'Employe']);
+        $employe->syncPermissions([
             'conges.creer',
-            'candidats.liste',
+            'bulletins.liste', 'bulletins.voir',
+            'candidats.liste', 'candidats.creer',
+            'notifications.liste',
         ]);
     }
 }

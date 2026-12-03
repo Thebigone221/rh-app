@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'llm' => [
+        'provider' => env('LLM_PROVIDER', 'none'),
+        'api_key' => env('LLM_API_KEY', ''),
+        'model' => env('LLM_MODEL', 'gemini-2.0-flash'),
+        'ollama_url' => env('OLLAMA_URL', 'http://127.0.0.1:11434'),
+    ],
+
 ];

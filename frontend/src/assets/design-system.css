@@ -1,0 +1,179 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("./fonts/spline-sans-mono-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --primary: #0b4a36;
+  --primary-dark: #07301f;
+  --primary-light: #2c7a57;
+  --primary-surface: #e8efe9;
+  --primary-foreground: #ffffff;
+  --primary-r: 11, 74, 54;
+
+  --secondary: #17231d;
+  --secondary-light: #04301f;
+  --secondary-surface: #eef1ec;
+
+  --success: #155c34;
+  --success-light: #e4efe8;
+  --success-foreground: #ffffff;
+
+  --warning: #96741d;
+  --warning-light: #f4ecd6;
+  --warning-foreground: #ffffff;
+
+  --danger: #b3402a;
+  --danger-light: #f7e7e2;
+  --danger-foreground: #ffffff;
+
+  --info: #274e73;
+  --info-light: #e6eef5;
+  --info-foreground: #ffffff;
+
+  --gray-50: #f8f6ef;
+  --gray-100: #f1efe5;
+  --gray-200: #e4e0cf;
+  --gray-300: #cfc9b8;
+  --gray-400: #a49e8c;
+  --gray-500: #7d7767;
+  --gray-600: #5c584c;
+  --gray-700: #403d35;
+  --gray-800: #262421;
+  --gray-900: #17231d;
+
+  --background: #f6f4ec;
+  --background-card: #fffef9;
+  --background-warm: linear-gradient(180deg, #fffef9 0%, #f6f4ec 100%);
+
+  --sidebar-background: linear-gradient(180deg, #07301f 0%, #092f21 50%, #06301e 100%);
+  --sidebar-foreground: #b9c6bd;
+  --sidebar-primary: #96741d;
+  --sidebar-accent: rgba(150, 116, 29, 0.12);
+  --sidebar-border: rgba(221, 217, 200, 0.16);
+
+  --gradient-primary: linear-gradient(135deg, #0b4a36 0%, #2c7a57 100%);
+  --gradient-warm: linear-gradient(135deg, #f4ecd6 0%, #e8efe9 100%);
+
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 5px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(23, 35, 29, 0.08);
+  --shadow-md: 0 4px 8px -2px rgba(23, 35, 29, 0.12), 0 2px 4px -2px rgba(23, 35, 29, 0.06);
+  --shadow-lg: 0 12px 24px -4px rgba(23, 35, 29, 0.14), 0 4px 8px -4px rgba(23, 35, 29, 0.06);
+
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-400);
+  --border-color: #cfccbc;
+  --border-light: #e4e0cf;
+  --surface-hover: #f1efe5;
+  --surface-input: #fffefb;
+
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: "Bricolage Grotesque", sans-serif;
+  background: var(--background);
+  color: var(--gray-900);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .stat-title, .stat-value {
+  letter-spacing: 0.005em;
+}
+
+.mono, .mono * {
+  font-family: "Spline Sans Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 2px;
+}
+
+.dark {
+  --background: #0d1410;
+  --background-card: #131c16;
+  --background-warm: linear-gradient(180deg, #131c16 0%, #0d1410 100%);
+
+  --primary: #2c7a57;
+  --primary-dark: #0b4a36;
+  --primary-light: #3f9c70;
+  --primary-surface: #122720;
+  --primary-foreground: #ffffff;
+  --primary-r: 44, 122, 87;
+
+  --secondary: #0a1510;
+  --secondary-light: #10251c;
+  --secondary-surface: #17231d;
+
+  --success: #3f9c70;
+  --success-light: #0f2118;
+  --success-foreground: #0d1410;
+
+  --warning: #b48a2a;
+  --warning-light: #221c10;
+  --warning-foreground: #0d1410;
+
+  --danger: #d0604c;
+  --danger-light: #251310;
+  --danger-foreground: #0d1410;
+
+  --info: #4a7ba6;
+  --info-light: #101b26;
+  --info-foreground: #0d1410;
+
+  --gray-50: #151c17;
+  --gray-100: #1b241e;
+  --gray-200: #223029;
+  --gray-300: #36463c;
+  --gray-400: #52645a;
+  --gray-500: #6f8277;
+  --gray-600: #95a89b;
+  --gray-700: #c0d0c5;
+  --gray-800: #e0eae2;
+  --gray-900: #f0f6f1;
+
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-400);
+  --border-color: var(--gray-200);
+  --border-light: var(--gray-100);
+  --surface-hover: var(--gray-100);
+  --surface-input: var(--gray-50);
+
+  --sidebar-accent: rgba(180, 138, 42, 0.14);
+  --sidebar-border: rgba(240, 246, 241, 0.12);
+}
+
+.dark body {
+  background: var(--background);
+  color: var(--gray-900);
+}

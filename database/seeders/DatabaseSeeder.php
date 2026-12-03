@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             DepartementSeeder::class,
             AdminUserSeeder::class,
+            EmployeSeeder::class,
+            CongeBalanceSeeder::class,
+            DataTestSeeder::class,
         ]);
     }
 }

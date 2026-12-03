@@ -90,12 +90,23 @@ class RapportController extends Controller
 
     public function importEmployesCSV(Request $request): JsonResponse
     {
-        $request->validate(['file' => 'required|file|mimes:csv,txt|max:5120']);
+        $request->validate(['file' => 'required|file|mimes:csv,txt,xlsx|max:10240']);
 
         $service = new CSVService();
         $result = $service->importEmployes($request->file('file')->path());
 
         return response()->json($result);
+    }
+
+    public function downloadImportTemplate(Request $request)
+    {
+        $service = new CSVService();
+        $csv = $service->generateTemplate();
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="import-employes-template.csv"',
+        ]);
     }
 
     public function exportFicheEmployePDF(Employe $employe)

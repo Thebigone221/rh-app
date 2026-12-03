@@ -1,35 +1,33 @@
 <script setup lang="ts">
-import { RouterView, useRouter } from 'vue-router'
-import NavBar from '@/components/layout/NavBar.vue'
 import { useAuthStore } from '@/stores/auth'
+import AppLayout from '@/components/layout/AppLayout.vue'
 
 const auth = useAuthStore()
-const router = useRouter()
 </script>
 
 <template>
-  <div class="app">
-    <NavBar />
-    <main class="main-content">
-      <RouterView />
-    </main>
+  <div v-if="!auth.initialized" class="app-loading">
+    <div class="loader"></div>
   </div>
+  <AppLayout v-else />
 </template>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import '@/assets/main.css';
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--background);
 }
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f0f2f5;
-  color: #333;
+.loader {
+  width: 36px; height: 36px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: app-spin 0.6s linear infinite;
 }
-.main-content {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
+@keyframes app-spin { to { transform: rotate(360deg); } }
 </style>

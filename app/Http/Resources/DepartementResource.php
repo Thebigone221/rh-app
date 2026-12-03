@@ -13,7 +13,12 @@ class DepartementResource extends JsonResource
             'id' => $this->id,
             'nom' => $this->nom,
             'description' => $this->description,
-            'responsable' => new UserResource($this->whenLoaded('responsable')),
+            'responsable' => $this->whenLoaded('responsable', fn() => $this->responsable ? [
+                'id' => $this->responsable->id,
+                'name' => $this->responsable->name,
+                'email' => $this->responsable->email,
+                'avatar_url' => $this->responsable->avatar_url,
+            ] : null),
             'employes_count' => $this->whenCounted('employes'),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

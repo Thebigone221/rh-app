@@ -10,25 +10,28 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::create([
-            'name' => 'Admin Sonatel',
-            'email' => 'admin@sonatel.sn',
-            'password' => Hash::make('password'),
-        ]);
-        $admin->assignRole('Admin');
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@sonatel.sn'],
+            ['name' => 'Admin Sonatel', 'password' => Hash::make('password')]
+        );
+        $admin->syncRoles(['Admin']);
 
-        $rh = User::create([
-            'name' => 'RH Sonatel',
-            'email' => 'rh@sonatel.sn',
-            'password' => Hash::make('password'),
-        ]);
-        $rh->assignRole('RH');
+        $rh = User::firstOrCreate(
+            ['email' => 'rh@sonatel.sn'],
+            ['name' => 'RH Sonatel', 'password' => Hash::make('password')]
+        );
+        $rh->syncRoles(['RH']);
 
-        $employe = User::create([
-            'name' => 'Employe Sonatel',
-            'email' => 'employe@sonatel.sn',
-            'password' => Hash::make('password'),
-        ]);
-        $employe->assignRole('Employe');
+        $manager = User::firstOrCreate(
+            ['email' => 'manager@sonatel.sn'],
+            ['name' => 'Manager Sonatel', 'password' => Hash::make('password')]
+        );
+        $manager->syncRoles(['Manager']);
+
+        $employe = User::firstOrCreate(
+            ['email' => 'employe@sonatel.sn'],
+            ['name' => 'Employe Sonatel', 'password' => Hash::make('password')]
+        );
+        $employe->syncRoles(['Employe']);
     }
 }

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Besoins Fonctionnels - RH Sonatel</title>
+<style>
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+}
+th {
+    background-color: #0055a4;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #000;
+}
+td {
+    padding: 8px;
+    border: 1px solid #000;
+    vertical-align: top;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+td:first-child {
+    font-weight: bold;
+    background-color: #e8f0fe;
+}
+</style>
+</head>
+<body>
+<h2>Tableau des Besoins Fonctionnels - Application RH Sonatel</h2>
+<table>
+    <tr>
+        <th>Modules</th>
+        <th>Besoins Fonctionnels</th>
+        <th>Description détaillée</th>
+        <th>Acteurs</th>
+    </tr>
+    <tr>
+        <td rowspan="5">Authentification &amp; Gestion des Rôles</td>
+        <td>Connexion sécurisée</td>
+        <td>Permettre aux utilisateurs de s'authentifier via email/mot de passe avec gestion de session (Sanctum, cookie-based).</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td>Inscription publique</td>
+        <td>Permettre à tout utilisateur de s'inscrire via un formulaire public, avec création automatique du rôle "Employé".</td>
+        <td>Utilisateur externe</td>
+    </tr>
+    <tr>
+        <td>Gestion des rôles et permissions</td>
+        <td>Gérer 4 rôles (Admin, RH, Manager, Employé) avec des permissions granulaires via Spatie Permission, et un middleware de vérification sur les routes API.</td>
+        <td>Admin</td>
+    </tr>
+    <tr>
+        <td>Déconnexion</td>
+        <td>Permettre aux utilisateurs de se déconnecter et d'invalider leur session.</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td>Récupération du profil utilisateur</td>
+        <td>Exposer un endpoint permettant de récupérer les informations de l'utilisateur connecté et ses rôles pour le frontend.</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td rowspan="6">Gestion des Employés</td>
+        <td>Ajout d'un employé</td>
+        <td>Créer un dossier employé avec toutes les informations (identité, poste, département, contrat, salaire, compétences, etc.).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Consultation de la liste des employés</td>
+        <td>Fournir une liste paginée des employés avec filtres (département, poste, statut), en appliquant le scoping selon les rôles.</td>
+        <td>Admin, RH, Manager, Employé</td>
+    </tr>
+    <tr>
+        <td>Consultation du détail d'un employé</td>
+        <td>Consulter la fiche complète d'un employé, avec scoping (Admin/RH tous, Manager son équipe, Employé lui-même).</td>
+        <td>Admin, RH, Manager, Employé</td>
+    </tr>
+    <tr>
+        <td>Modification d'un employé</td>
+        <td>Mettre à jour les informations d'un employé (identité, poste, département, salaire, compétences, etc.) avec les mêmes règles de scoping.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Désactivation logique d'un employé</td>
+        <td>Désactiver un employé (passage du statut à "terminé") sans suppression définitive, avec conservation de l'historique.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Gestion des compétences et certifications</td>
+        <td>Ajouter/modifier les compétences, certifications et langues d'un employé (sous forme de listes simples).</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td rowspan="5">Gestion des Congés</td>
+        <td>Soumission d'une demande de congé</td>
+        <td>Permettre à un Employé ou Manager de créer une demande de congé (annuel, maladie, maternité, exceptionnel, sans solde) avec calcul automatique de la durée.</td>
+        <td>Employé, Manager</td>
+    </tr>
+    <tr>
+        <td>Liste des demandes de congé</td>
+        <td>Fournir une liste des demandes de congé avec scoping : Admin/RH toutes, Manager celles de son équipe, Employé ses propres demandes.</td>
+        <td>Admin, RH, Manager, Employé</td>
+    </tr>
+    <tr>
+        <td>Validation d'une demande de congé</td>
+        <td>Permettre à un Manager ou RH/Admin de valider une demande de congé, avec notification automatique à l'employé et mise à jour du statut de l'employé en "congé".</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Refus d'une demande de congé</td>
+        <td>Permettre à un Manager ou RH/Admin de refuser une demande, avec notification automatique et possibilité de commentaire.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Interdiction d'auto-approbation</td>
+        <td>Empêcher un utilisateur de valider sa propre demande de congé (vérification en backend).</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td rowspan="7">Recrutement</td>
+        <td>Création d'une offre d'emploi</td>
+        <td>Permettre à l'Admin/RH de créer une offre avec titre, description, département, type de contrat, expérience requise, compétences, salaire proposé et statut (ouvert/fermé/annulé).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Publication et consultation des offres</td>
+        <td>Consulter la liste des offres publiées (avec filtres) et afficher le détail d'une offre.</td>
+        <td>Admin, RH, Candidat</td>
+    </tr>
+    <tr>
+        <td>Modification d'une offre</td>
+        <td>Permettre à l'Admin/RH de modifier une offre existante.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suppression d'une offre</td>
+        <td>Permettre à l'Admin/RH de supprimer une offre.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Postulation à une offre</td>
+        <td>Permettre aux candidats externes de postuler à une offre, avec upload de CV et lettre de motivation.</td>
+        <td>Candidat</td>
+    </tr>
+    <tr>
+        <td>Consultation des candidats par offre</td>
+        <td>Permettre à l'Admin/RH de consulter la liste des candidats pour une offre donnée.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Matching IA des CV</td>
+        <td>Intégrer un service d'analyse IA (via micro-service Python) pour calculer un score de correspondance entre le CV et l'offre, avec fallback aléatoire si le service est indisponible.</td>
+        <td>Système (IA)</td>
+    </tr>
+    <tr>
+        <td rowspan="6">Intelligence Artificielle &amp; Analytics</td>
+        <td>Prédiction du turnover</td>
+        <td>Utiliser le service IA pour prédire le risque de départ d'un employé (score 0-1) à partir de l'âge, ancienneté, salaire, département et évaluations.</td>
+        <td>Système (IA)</td>
+    </tr>
+    <tr>
+        <td>Prédiction de performance</td>
+        <td>Utiliser le service IA pour prédire la performance future d'un employé (score 0-1) à partir de ses évaluations antérieures et compétences.</td>
+        <td>Système (IA)</td>
+    </tr>
+    <tr>
+        <td>Matching CV/offre</td>
+        <td>Utiliser le service IA pour analyser un CV et le mettre en correspondance avec une offre d'emploi (compétences trouvées/manquantes, score).</td>
+        <td>Système (IA)</td>
+    </tr>
+    <tr>
+        <td>Chatbot RH conversationnel</td>
+        <td>Exposer un endpoint de chatbot pour répondre aux questions RH des employés (fallback si service indisponible).</td>
+        <td>Système (IA), Employé</td>
+    </tr>
+    <tr>
+        <td>Dashboard analytique RH</td>
+        <td>Fournir un tableau de bord avec agrégation des indicateurs : total employés, actifs, en congé, turnover moyen, performance moyenne, employés à risque, et liste des 10 prédictions récentes.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Fallback local</td>
+        <td>Disposer d'un mécanisme de fallback (valeurs aléatoires ou données statiques) si le service IA Python est injoignable.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td rowspan="5">Bulletins de Paie</td>
+        <td>Génération d'un bulletin de paie</td>
+        <td>Permettre à l'Admin/RH de créer un bulletin pour un employé avec mois, année, salaire de base, primes, déductions, net à payer, statut (généré → envoyé → payé).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Consultation des bulletins</td>
+        <td>Permettre la consultation des bulletins avec scoping : Admin/RH tous, Manager son équipe, Employé ses propres bulletins.</td>
+        <td>Admin, RH, Manager, Employé</td>
+    </tr>
+    <tr>
+        <td>Modification d'un bulletin</td>
+        <td>Permettre à l'Admin/RH de modifier un bulletin existant.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suppression d'un bulletin</td>
+        <td>Permettre à l'Admin/RH de supprimer un bulletin.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Notification de disponibilité</td>
+        <td>Envoyer une notification à l'employé à la création d'un bulletin.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td rowspan="4">Notifications</td>
+        <td>Notification in-app</td>
+        <td>Stocker en base toutes les notifications et permettre leur consultation via API.</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td>Notification par email</td>
+        <td>Envoyer des emails pour chaque événement notifiable (demande de congé, approbation, refus, évaluation, bulletin).</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td>Marquer une notification comme lue</td>
+        <td>Permettre à l'utilisateur de marquer une notification comme lue (individuellement ou en masse).</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td>Compteur de notifications non lues</td>
+        <td>Fournir un compteur en temps réel pour afficher un badge dans l'interface.</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Journal d'Audit</td>
+        <td>Traçage des actions CRUD</td>
+        <td>Enregistrer automatiquement toutes les actions (création, modification, désactivation) sur les modules Employés, Congés, Offres, Candidats, Bulletins, Onboarding, Offboarding, Cycles d'évaluation, Documents.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td>Consultation du journal d'audit</td>
+        <td>Permettre à l'Admin et RH de consulter le journal avec filtres (action, modèle, utilisateur, date) et tri par date décroissante.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Conservation des données d'audit</td>
+        <td>Conserver l'historique des modifications (old_values, new_values), l'adresse IP et l'user-agent pour chaque action.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td rowspan="7">Onboarding &amp; Offboarding</td>
+        <td>Création d'un template d'onboarding</td>
+        <td>Permettre à l'Admin/RH de créer un modèle d'onboarding avec des étapes (titre, description, durée) filtrables par département.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Modification d'un template d'onboarding</td>
+        <td>Permettre de modifier un template existant.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suppression d'un template d'onboarding</td>
+        <td>Permettre de supprimer un template.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Création d'un onboarding personnalisé</td>
+        <td>Créer un onboarding pour un employé, avec ou sans template (copie automatique des étapes si template fourni). Statuts : en_attente, en_cours, terminé, annulé.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suivi de la progression de l'onboarding</td>
+        <td>Suivre la progression d'un onboarding (tableau JSON libre des étapes réalisées).</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Création d'un offboarding</td>
+        <td>Créer un offboarding pour un employé qui quitte l'entreprise (type : démission, licenciement, retraite, etc.) avec étapes, progression, documents rendus, motif.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suivi de la progression de l'offboarding</td>
+        <td>Suivre la progression de l'offboarding.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td rowspan="7">Cycles d'Évaluation</td>
+        <td>Création d'un cycle d'évaluation</td>
+        <td>Permettre à l'Admin/RH de créer une campagne d'évaluation (titre, description, type, date début/fin, statut).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Consultation des cycles</td>
+        <td>Permettre de consulter la liste des cycles et leur détail.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Modification d'un cycle</td>
+        <td>Permettre de modifier un cycle existant.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Suppression d'un cycle</td>
+        <td>Permettre de supprimer un cycle.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Création d'une évaluation individuelle</td>
+        <td>Permettre à un Admin/RH/Manager de créer une évaluation pour un employé (date, objectifs, commentaires, score) et mettre à jour automatiquement score_performance et dernière_evaluation de l'employé.</td>
+        <td>Admin, RH, Manager</td>
+    </tr>
+    <tr>
+        <td>Consultation des évaluations d'un employé</td>
+        <td>Consulter l'historique des évaluations d'un employé (avec scoping selon les rôles).</td>
+        <td>Admin, RH, Manager, Employé</td>
+    </tr>
+    <tr>
+        <td>Notification d'évaluation à faire</td>
+        <td>Envoyer une notification à l'employé lorsqu'une évaluation est créée.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td rowspan="10">Documents Administratifs</td>
+        <td>Génération d'un contrat de travail PDF</td>
+        <td>Générer un PDF du contrat de travail à partir d'un template Blade (logo Sonatel, en-tête/pied de page).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une attestation de travail PDF</td>
+        <td>Générer un PDF d'attestation de travail.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'un certificat d'emploi PDF</td>
+        <td>Générer un PDF de certificat d'emploi.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre d'embauche PDF</td>
+        <td>Générer un PDF de lettre d'embauche.</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre de fin de contrat PDF</td>
+        <td>Générer un PDF de lettre de fin de contrat avec champs obligatoires (date_effet, date_entretien).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre d'avertissement PDF</td>
+        <td>Générer un PDF de lettre d'avertissement avec champ obligatoire (date_effet).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre de promotion PDF</td>
+        <td>Générer un PDF de lettre de promotion avec champs obligatoires (nouveau_poste, nouveau_salaire, date_effet).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre de mutation PDF</td>
+        <td>Générer un PDF de lettre de mutation avec champs obligatoires (nouveau_poste, nouveau_département, date_effet).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Génération d'une lettre disciplinaire PDF</td>
+        <td>Générer un PDF de lettre disciplinaire avec champs obligatoires (sanction, date_entretien, date_effet).</td>
+        <td>Admin, RH</td>
+    </tr>
+    <tr>
+        <td>Tracage dans le journal d'audit</td>
+        <td>Tracer chaque génération de document dans le journal d'audit.</td>
+        <td>Système</td>
+    </tr>
+    <tr>
+        <td>Gestion des Départements</td>
+        <td>Consultation des départements</td>
+        <td>Fournir la liste des départements pour alimenter les formulaires (tous les rôles).</td>
+        <td>Tous</td>
+    </tr>
+</table>
+</body>
+</html>

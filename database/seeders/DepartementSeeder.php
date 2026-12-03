@@ -20,7 +20,7 @@ class DepartementSeeder extends Seeder
         ];
 
         foreach ($departements as $dep) {
-            Departement::create($dep);
+            Departement::firstOrCreate(['nom' => $dep['nom']], $dep);
         }
     }
 }

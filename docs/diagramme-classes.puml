@@ -1,0 +1,345 @@
+@startuml
+!theme plain
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam defaultFontSize 11
+
+title "Diagramme de Classes - Application RH"
+
+' ---- ENUMERATIONS ----
+enum StatutEmploye {
+  actif
+  inactif
+  conge
+  suspendu
+  termine
+}
+
+enum StatutConge {
+  en_attente
+  approuve
+  refuse
+  annule
+}
+
+enum StatutOffre {
+  ouverte
+  fermee
+  en_attente
+  pourvue
+}
+
+enum StatutCandidat {
+  recu
+  en_evaluation
+  entretien
+  accepte
+  rejete
+}
+
+enum TypeContrat {
+  CDI
+  CDD
+  stage
+  freelance
+  interim
+}
+
+' ---- CLASSES ----
+
+class User {
+  +id: int
+  +name: string
+  +email: string
+  +password: string (hashed)
+  +email_verified_at: datetime
+  +remember_token: string
+  +timestamps
+  --
+  +roles(): Collection
+  +managedEmployees(): HasMany -> Employe
+}
+
+class Employe {
+  +id: int
+  +user_id: int (nullable)
+  +matricule: string
+  +nom: string
+  +prenom: string
+  +email: string
+  +telephone: string
+  +date_naissance: date
+  +lieu_naissance: string
+  +sexe: string
+  +nationalite: string
+  +adresse: string
+  +ville: string
+  +pays: string
+  +date_embauche: date
+  +statut: StatutEmploye
+  +poste: string
+  +departement_id: int (nullable)
+  +salaire_base: decimal
+  +type_contrat: TypeContrat
+  +competences: array
+  +certifications: array
+  +langues: array
+  +score_performance: decimal (nullable)
+  +score_turnover: decimal (nullable)
+  +derniere_evaluation: date (nullable)
+  +manager_id: int (nullable)
+  +timestamps
+  --
+  +getFullNameAttribute(): string { "prenom nom" }
+  +user(): BelongsTo -> User
+  +manager(): BelongsTo -> User
+  +departement(): BelongsTo -> Departement
+  +contrats(): HasMany -> Contrat
+  +conges(): HasMany -> Conge
+  +evaluations(): HasMany -> Evaluation
+  +bulletins(): HasMany -> BulletinPaie
+  +predictions(): HasMany -> PredictionIA
+}
+
+class Departement {
+  +id: int
+  +nom: string
+  +description: text (nullable)
+  +responsable_id: int (nullable)
+  +timestamps
+  --
+  +responsable(): BelongsTo -> User
+  +employes(): HasMany -> Employe
+  +offres(): HasMany -> OffreRecrutement
+}
+
+class Contrat {
+  +id: int
+  +employe_id: int
+  +type: string
+  +date_debut: date
+  +date_fin: date (nullable)
+  +duree: string (nullable)
+  +salaire: decimal
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+}
+
+class Conge {
+  +id: int
+  +employe_id: int
+  +type: string
+  +date_debut: date
+  +date_fin: date
+  +duree: int
+  +statut: StatutConge
+  +motif: text
+  +valide_par: int (nullable)
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+  +validateur(): BelongsTo -> User
+}
+
+class CongeBalance {
+  +id: int
+  +employe_id: int
+  +jours_acquis_annuel: decimal
+  +jours_pris_annuel: decimal
+  +jours_reportes: decimal
+  +jours_exceptionnels_pris: int
+  +enfant_a_charge: int
+  +dernier_acquis: date (nullable)
+  +annee_courante: int
+  +timestamps
+  --
+  +getSoldeAnnuelAttribute(): decimal
+  +getSoldeExceptionnelAttribute(): decimal
+  +employe(): BelongsTo -> Employe
+}
+
+class Evaluation {
+  +id: int
+  +employe_id: int
+  +date: date
+  +objectifs: array (nullable)
+  +commentaires: text (nullable)
+  +score: decimal (nullable)
+  +evaluateur_id: int (nullable)
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+  +evaluateur(): BelongsTo -> User
+}
+
+class BulletinPaie {
+  <<table: bulletins_de_paie>>
+  +id: int
+  +employe_id: int
+  +mois: int
+  +annee: int
+  +salaire_base: decimal
+  +primes: array (JSON)
+  +deductions: array (JSON)
+  +net_a_payer: decimal
+  +statut: string
+  +pdf_path: string (nullable)
+  +date_generation: date
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+}
+
+class PredictionIA {
+  <<table: predictions_ia>>
+  +id: int
+  +employe_id: int
+  +type_prediction: string
+  +date_prediction: date
+  +valeur: decimal
+  +niveau_confidence: decimal
+  +facteurs_risque: array (nullable)
+  +recommandations: array (nullable)
+  +date_validation: date (nullable)
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+}
+
+class OffreRecrutement {
+  <<table: offres_recrutement>>
+  +id: int
+  +titre: string
+  +description: text
+  +departement_id: int (nullable)
+  +type_contrat: string
+  +experience_requise: string (nullable)
+  +competences_requises: array
+  +salaire_propose: decimal (nullable)
+  +date_publication: date
+  +date_limite: date (nullable)
+  +statut: StatutOffre
+  +timestamps
+  --
+  +departement(): BelongsTo -> Departement
+  +candidats(): HasMany -> Candidat
+}
+
+class Candidat {
+  +id: int
+  +offre_id: int
+  +nom: string
+  +prenom: string
+  +email: string
+  +telephone: string (nullable)
+  +cv_path: string (nullable)
+  +lettre_path: string (nullable)
+  +statut: StatutCandidat
+  +score_matching: decimal (nullable)
+  +analyse_ia: array (nullable)
+  +timestamps
+  --
+  +getFullNameAttribute(): string
+  +offre(): BelongsTo -> OffreRecrutement
+}
+
+class AuditLog {
+  +id: int
+  +user_id: int (nullable)
+  +action: string
+  +model_type: string
+  +model_id: int (nullable)
+  +old_values: array (nullable)
+  +new_values: array (nullable)
+  +ip_address: string (nullable)
+  +user_agent: string (nullable)
+  +timestamps
+  --
+  +user(): BelongsTo -> User
+}
+
+class Onboarding {
+  +id: int
+  +employe_id: int
+  +template_id: int (nullable)
+  +statut: string
+  +etapes: array
+  +progression: array (nullable)
+  +date_debut: date
+  +date_fin: date (nullable)
+  +notes: text (nullable)
+  +cree_par: int (nullable)
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+  +template(): BelongsTo -> OnboardingTemplate
+  +createur(): BelongsTo -> User
+}
+
+class Offboarding {
+  +id: int
+  +employe_id: int
+  +type: string
+  +statut: string
+  +etapes: array
+  +progression: array (nullable)
+  +date_depart: date
+  +date_fin: date (nullable)
+  +motif: text
+  +notes: text (nullable)
+  +documents_rendus: array (nullable)
+  +cree_par: int (nullable)
+  +timestamps
+  --
+  +employe(): BelongsTo -> Employe
+  +createur(): BelongsTo -> User
+}
+
+class OnboardingTemplate {
+  +id: int
+  +titre: string
+  +description: string (nullable)
+  +etapes: array
+  +departement: string (nullable)
+  +est_actif: boolean
+  +timestamps
+}
+
+' ---- RELATIONS ----
+
+' User -> Employe (manager)
+User "1" -- "0..*" Employe : manager_id
+
+' User -> divers
+User "1" -- "0..*" Conge : valide_par
+User "1" -- "0..*" Evaluation : evaluateur_id
+User "1" -- "0..*" AuditLog : user_id
+User "1" -- "0..*" Onboarding : cree_par
+User "1" -- "0..*" Offboarding : cree_par
+User "1" -- "0..*" Departement : responsable_id
+
+' Employe central
+Employe "0..1" --> "1" User : user_id
+Employe "0..1" --> "1" User : manager_id
+Employe "1" --> "0..1" Departement : departement_id
+Employe "1" --> "0..*" Contrat : employe_id
+Employe "1" --> "0..*" Conge : employe_id
+Employe "1" --> "0..*" Evaluation : employe_id
+Employe "1" --> "0..*" PredictionIA : employe_id
+Employe "1" --> "0..*" BulletinPaie : employe_id
+Employe "1" --> "0..*" Onboarding : employe_id
+Employe "1" --> "0..*" Offboarding : employe_id
+Employe "1" --> "0..1" CongeBalance : employe_id
+
+' Departement
+Departement "1" --> "0..*" OffreRecrutement : departement_id
+
+' OffreRecrutement -> Candidat
+OffreRecrutement "1" --> "0..*" Candidat : offre_id
+
+' Onboarding -> OnboardingTemplate
+OnboardingTemplate "1" --> "0..*" Onboarding : template_id
+
+@enduml

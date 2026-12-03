@@ -1,12 +1,53 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="fr">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta name="theme-color" content="#0b4a36">
+    <title>Smart-HR | SIRH Intelligent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
+    <script>
+      (function() {
+        var t = localStorage.getItem('smarthr-theme');
+        if (t === 'dark') document.documentElement.classList.add('dark');
+        var c = localStorage.getItem('smarthr-primary-color');
+        if (c && c !== 'red') {
+          var presets = {
+            'military-green': {'--primary':'#4a7c59','--primary-dark':'#3a6348','--primary-light':'#6b9e7a','--primary-surface':'#f0f7f2','--primary-foreground':'#ffffff','--sidebar-primary':'#4a7c59','--gradient-primary':'linear-gradient(135deg,#4a7c59 0%,#5c9e6e 100%)'},
+            'monochrome': {'--primary':'#2c2c2c','--primary-dark':'#1a1a1a','--primary-light':'#555','--primary-surface':'#f0f0f0','--primary-foreground':'#fff','--sidebar-primary':'#2c2c2c','--gradient-primary':'linear-gradient(135deg,#2c2c2c 0%,#444 100%)'},
+            'black-white': {'--primary':'#000','--primary-dark':'#000','--primary-light':'#333','--primary-surface':'#f5f5f5','--primary-foreground':'#fff','--sidebar-primary':'#000','--gradient-primary':'linear-gradient(135deg,#000 0%,#333 100%)'},
+            'pink': {'--primary':'#d63384','--primary-dark':'#b82e72','--primary-light':'#e668a3','--primary-surface':'#fef0f7','--primary-foreground':'#fff','--sidebar-primary':'#d63384','--gradient-primary':'linear-gradient(135deg,#d63384 0%,#e668a3 100%)'},
+            'blue': {'--primary':'#2563eb','--primary-dark':'#1d4ed8','--primary-light':'#60a5fa','--primary-surface':'#eff6ff','--primary-foreground':'#fff','--sidebar-primary':'#2563eb','--gradient-primary':'linear-gradient(135deg,#2563eb 0%,#60a5fa 100%)'},
+            'orange': {'--primary':'#f59e0b','--primary-dark':'#d97706','--primary-light':'#fbbf24','--primary-surface':'#fffbeb','--primary-foreground':'#fff','--sidebar-primary':'#f59e0b','--gradient-primary':'linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%)'},
+            'purple': {'--primary':'#7c3aed','--primary-dark':'#6d28d9','--primary-light':'#a78bfa','--primary-surface':'#f5f3ff','--primary-foreground':'#fff','--sidebar-primary':'#7c3aed','--gradient-primary':'linear-gradient(135deg,#7c3aed 0%,#a78bfa 100%)'},
+          };
+          var darkPresets = {
+            'monochrome': {'--primary':'#e0e0e0','--primary-dark':'#ccc','--primary-light':'#f5f5f5','--primary-surface':'#2a2a2a','--sidebar-primary':'#e0e0e0','--gradient-primary':'linear-gradient(135deg,#e0e0e0 0%,#f0f0f0 100%)'},
+            'black-white': {'--primary':'#fff','--primary-dark':'#eee','--primary-light':'#fff','--primary-surface':'#333','--primary-foreground':'#000','--sidebar-primary':'#fff','--gradient-primary':'linear-gradient(135deg,#fff 0%,#ddd 100%)'},
+          };
+          var p = presets[c];
+          if (p) {
+            var css = ':root{\n';
+            for (var k in p) css += k + ':' + p[k] + ';\n';
+            css += '}';
+            var dp = darkPresets[c];
+            if (dp) {
+              css += '\n.dark{\n';
+              for (var k in dp) css += k + ':' + dp[k] + ';\n';
+              css += '}';
+            }
+            var s = document.createElement('style');
+            s.textContent = css;
+            document.head.appendChild(s);
+          }
+        }
+      })();
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

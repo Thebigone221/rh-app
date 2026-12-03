@@ -14,7 +14,7 @@ return new class extends Migration
             $table->enum('type_prediction', ['turnover', 'performance', 'absentisme']);
             $table->date('date_prediction');
             $table->decimal('valeur', 5, 2);
-            $table->decimal('niveau_confidence', 5, 2);
+            $table->decimal('niveau_confidence', 5, 2)->nullable();
             $table->json('facteurs_risque')->nullable();
             $table->json('recommandations')->nullable();
             $table->date('date_validation')->nullable();

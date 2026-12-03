@@ -26,7 +26,7 @@ class AuthTest extends TestCase
         ]);
 
         $response->assertStatus(201)
-                 ->assertJsonStructure(['user', 'token']);
+                 ->assertJsonStructure(['user']);
     }
 
     public function test_user_cannot_register_with_existing_email(): void
@@ -56,7 +56,7 @@ class AuthTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-                 ->assertJsonStructure(['user', 'token']);
+                 ->assertJsonStructure(['user']);
     }
 
     public function test_user_cannot_login_with_invalid_credentials(): void

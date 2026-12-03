@@ -9,7 +9,7 @@ class Evaluation extends Model
 {
     protected $fillable = [
         'employe_id', 'date', 'objectifs', 'commentaires',
-        'score', 'evaluateur_id',
+        'score', 'evaluateur_id', 'statut',
     ];
 
     protected function casts(): array
@@ -17,6 +17,7 @@ class Evaluation extends Model
         return [
             'date' => 'date',
             'objectifs' => 'array',
+            'score' => 'float',
         ];
     }
 
