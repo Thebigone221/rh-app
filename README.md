@@ -1,58 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RH Sonatel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+RH Sonatel est une application web de gestion des ressources humaines. Elle centralise les données des employés et accompagne leur parcours dans l'entreprise, de leur recrutement et intégration jusqu'au suivi de leur carrière.
 
-## About Laravel
+L'application comprend une interface web, une API sécurisée et un service IA optionnel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalités
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Employés et organisation** : profils, départements, postes, contrats et organigramme.
+- **Congés et absences** : demandes, approbations, suivi des soldes et notifications.
+- **Recrutement** : offres, candidatures et suivi des candidats.
+- **Développement** : évaluations, cycles, objectifs (OKR), compétences et formations.
+- **Vie de l'entreprise** : onboarding/offboarding, communications, réunions, tâches et enquêtes.
+- **Documents et paie** : gestion documentaire et consultation des bulletins de paie.
+- **Pilotage** : tableaux de bord, analytics et journaux d'audit.
+- **IA RH** : assistant conversationnel, analyse de CV et prédictions de turnover et de performance.
+- **Notifications** : notifications dans l'application, avec prise en charge du courriel et du temps réel.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+L'accès aux données est contrôlé par rôle : **Admin**, **RH**, **Manager** et **Employé**. Les permissions et le périmètre des données disponibles dépendent du rôle de la personne connectée.
 
-## Learning Laravel
+## Technologies
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Composant | Technologies |
+| --- | --- |
+| API et logique métier | PHP 8.3+, Laravel, Sanctum |
+| Interface web | Vue 3, TypeScript, Vite, Pinia |
+| Données | SQLite par défaut en local; MySQL également pris en charge |
+| Permissions | Spatie Laravel Permission |
+| IA | Service Python/FastAPI distinct, avec modèles et fonctions RH |
+| Tests backend | PHPUnit |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Prérequis
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Pour le développement local :
 
-## Agentic Development
+- PHP 8.3 ou plus récent et Composer
+- Node.js 22.18+ (ou 24.12+) et npm
+- L'extension SQLite de PHP pour la configuration locale par défaut
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Docker Compose est une alternative pour lancer l'application avec MySQL, Redis et les services conteneurisés.
 
-```bash
-composer require laravel/boost --dev
+## Démarrage local
 
-php artisan boost:install
+Les commandes ci-dessous sont prévues pour PowerShell. À la racine du dépôt :
+
+1. Installer les dépendances PHP et créer le fichier d'environnement si nécessaire :
+
+   ```powershell
+   composer install
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   php artisan key:generate
+   ```
+
+2. Vérifier que `database/database.sqlite` existe. Si nécessaire, le créer :
+
+   ```powershell
+   if (-not (Test-Path database/database.sqlite)) {
+       New-Item -ItemType File -Path database/database.sqlite | Out-Null
+   }
+   ```
+
+   La configuration `.env.example` utilise SQLite. Si vous choisissez une autre base de données, configurez ses paramètres `DB_*` dans `.env` avant les migrations.
+
+3. Créer les tables et, facultativement, charger les données prévues par les seeders :
+
+   ```powershell
+   php artisan migrate
+   # Facultatif : php artisan db:seed
+   ```
+
+4. Installer les dépendances du frontend :
+
+   ```powershell
+   Set-Location frontend
+   npm install
+   ```
+
+5. Démarrer le backend dans un terminal, à la racine du dépôt :
+
+   ```powershell
+   php artisan serve --host=127.0.0.1 --port=8000
+   ```
+
+6. Démarrer le frontend dans un autre terminal :
+
+   ```powershell
+   Set-Location frontend
+   npm run dev
+   ```
+
+   Ouvrir l'adresse affichée par Vite, généralement [http://localhost:5174](http://localhost:5174). Le serveur de développement transmet les requêtes `/api`, `/sanctum` et `/storage` au backend local sur le port 8000.
+
+### Service IA (facultatif)
+
+Le service IA Python peut être lancé séparément. Depuis la racine du dépôt :
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r ia-service/requirements.txt
+python -m uvicorn app:app --app-dir ia-service --reload --host 127.0.0.1 --port 8001
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Le point de contrôle du service est disponible à [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health). La connexion entre Laravel et ce service doit être configurée selon l'environnement de déploiement.
 
-## Contributing
+### Démarrage avec Docker Compose
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+À la racine du dépôt, Docker Compose peut lancer la pile conteneurisée :
 
-## Code of Conduct
+```powershell
+docker compose up --build
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Le frontend est exposé sur le port **3000**, l'API Laravel sur le port **8000** et le service IA sur le port **8001**. MySQL et Redis sont également lancés par Compose.
 
-## Security Vulnerabilities
+## Tests et build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Depuis la racine du dépôt, lancer les tests backend :
 
-## License
+```powershell
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Vérifier le frontend :
+
+```powershell
+Set-Location frontend
+npm run type-check
+npm run build-only
+```
+
+## Structure du dépôt
+
+```text
+app/          API, modèles, notifications et services Laravel
+database/     migrations, factories et seeders
+routes/       routes HTTP et canaux de diffusion
+frontend/     application Vue 3 et ses ressources
+ia-service/   API Python pour les fonctions IA RH
+resources/    vues Blade pour les courriels et documents PDF
+tests/        tests backend
+docs/         documentation fonctionnelle et diagrammes
+```
+
+## Configuration et sécurité
+
+Les paramètres propres à l'environnement (clés API, accès aux bases de données, courriel, diffusion temps réel et notifications push) doivent être configurés dans `.env` ou dans l'environnement de déploiement. Ne publiez jamais ce fichier ni de véritables secrets dans le dépôt.
+
+Pour modifier les rôles, les accès ou les modules, consultez les routes de l'API dans `routes/api.php` et la documentation fonctionnelle dans `docs/FONCTIONNALITES.md`.
